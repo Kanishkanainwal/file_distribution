@@ -1,0 +1,143 @@
+<%- include ("includes/header", {
+    "title": "Register"
+}) %>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <%- include ("includes/ResponseAlert", {
+                "request": request
+            }) %>
+            
+            <div class="card border-0 shadow-lg overflow-hidden">
+                <div class="card-header bg-white border-0 pb-0 pt-4">
+                    <div class="text-center mb-3">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-primary">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-center mb-2">Create Your Account</h2>
+                    <p class="text-muted text-center mb-4">Join us today to get started</p>
+                </div>
+                <div class="card-body px-5 py-4">
+                    <form action="<%= request.mainURL %>/Register" method="POST">
+                        <div class="mb-4">
+                            <label for="name" class="form-label fw-semibold">Full Name</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="#6c757d"/>
+                                    </svg>
+                                </span>
+                                <input 
+                                    type="text" 
+                                    id="name"
+                                    placeholder="Enter your full name" 
+                                    name="name" 
+                                    class="form-control form-control-lg border-start-0" 
+                                    required 
+                                />
+                            </div>
+                            <small class="text-muted ms-1">As you'd like it to appear</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="email" class="form-label fw-semibold">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#6c757d"/>
+                                    </svg>
+                                </span>
+                                <input 
+                                    type="email" 
+                                    id="email"
+                                    placeholder="Enter your email" 
+                                    name="email" 
+                                    class="form-control form-control-lg border-start-0" 
+                                    required 
+                                />
+                            </div>
+                            <small class="text-muted ms-1">We'll never share your email</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-semibold">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" fill="#6c757d"/>
+                                    </svg>
+                                </span>
+                                <input 
+                                    type="password" 
+                                    id="password"
+                                    placeholder="Create a password" 
+                                    name="password" 
+                                    class="form-control form-control-lg border-start-0" 
+                                    required 
+                                />
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 4C7 4 2.73 7.11 1 11.5 2.73 15.89 7 19 12 19s9.27-3.11 11-7.5C21.27 7.11 17 4 12 4zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" fill="#6c757d"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="password-requirements mt-3">
+                                <small class="text-muted d-block mb-2">Password must contain:</small>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <span class="badge bg-light text-dark border fw-normal">
+                                        <i class="bi bi-check-circle-fill text-success me-1"></i> 8+ characters
+                                    </span>
+                                    <span class="badge bg-light text-dark border fw-normal">
+                                        <i class="bi bi-check-circle-fill text-success me-1"></i> Uppercase
+                                    </span>
+                                    <span class="badge bg-light text-dark border fw-normal">
+                                        <i class="bi bi-check-circle-fill text-success me-1"></i> Number
+                                    </span>
+                                    <span class="badge bg-light text-dark border fw-normal">
+                                        <i class="bi bi-check-circle-fill text-success me-1"></i> Symbol
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label text-muted" for="terms">
+                                    I agree to the <a href="#" class="text-decoration-none fw-semibold">Terms of Service</a> and <a href="#" class="text-decoration-none fw-semibold">Privacy Policy</a>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 py-3 mb-3 fw-semibold">
+                            Create Account
+                        </button>
+                        
+                       
+                        
+                        <div class="text-center pt-2">
+                            <p class="text-muted mb-0">Already have an account? <a href="<%= request.mainURL %>/login" class="text-decoration-none fw-semibold">Sign in</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('togglePassword').addEventListener('click', function() {
+        const passwordInput = document.getElementById('password');
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        
+        // Toggle icon
+        this.querySelector('svg').innerHTML = type === 'password' ? 
+            '<path d="M12 4C7 4 2.73 7.11 1 11.5 2.73 15.89 7 19 12 19s9.27-3.11 11-7.5C21.27 7.11 17 4 12 4zm0 12.5c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" fill="#6c757d"/>' :
+            '<path d="M12 6a9.77 9.77 0 0 1 8.82 5.5 9.77 9.77 0 0 1-8.82 5.5A9.77 9.77 0 0 1 3.18 11.5 9.77 9.77 0 0 1 12 6zm0-2C7 4 2.73 7.11 1 11.5 2.73 15.89 7 19 12 19s9.27-3.11 11-7.5C21.27 7.11 17 4 12 4zm0 5a2.5 2.5 0 0 1 0 5 2.5 2.5 0 0 1 0-5z" fill="#6c757d"/>';
+    });
+</script>
+
+<%- include ("includes/footer") %>
